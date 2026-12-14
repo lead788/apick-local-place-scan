@@ -1,0 +1,71 @@
+{
+  "id": "apick-local-place-scan",
+  "bin": "local-place-scan",
+  "title": "지도 장소 검색 리스트",
+  "description": "키워드로 지도 장소를 검색해 이름·주소·평점·전화 목록을 만듭니다. 상권·경쟁사 조사용입니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/google_maps_search",
+      "params": {
+        "keyword": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "이름",
+      "path": [
+        "name",
+        "title"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "address"
+      ]
+    },
+    {
+      "name": "평점",
+      "path": [
+        "rating"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "리뷰 수",
+      "path": [
+        "reviews",
+        "review_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "전화",
+      "path": [
+        "phone"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "results",
+      "places",
+      "items"
+    ]
+  },
+  "summary": [
+    {
+      "type": "avg",
+      "col": "평점",
+      "title": "평균 평점"
+    }
+  ]
+}

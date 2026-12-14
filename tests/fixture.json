@@ -1,0 +1,43 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "강남역 카페"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/google_maps_search": {
+      "results": [
+        {
+          "name": "예시 카페",
+          "address": "서울 강남구 역삼동 1",
+          "rating": 4.5,
+          "reviews": 320,
+          "phone": "02-0000-0000"
+        }
+      ],
+      "cost": 40
+    }
+  },
+  "expect": {
+    "이름": "예시 카페",
+    "평점": 4.5
+  },
+  "expectedRows": [
+    {
+      "입력값": "강남역 카페",
+      "이름": "예시 카페",
+      "주소": "서울 강남구 역삼동 1",
+      "평점": 4.5,
+      "리뷰 수": 320,
+      "전화": "02-0000-0000",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/google_maps_search"
+  ],
+  "expectedFirstParams": {
+    "keyword": "강남역 카페"
+  }
+}
